@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { computeRashi } from '@/lib/api';
+import { computeRashi, ApiNotConfiguredError } from '@/lib/api';
 import { getRashiByKey } from '@/lib/data';
 import { useLanguage, GUJARAT_CITIES, CITY_KEYS } from '@/contexts/LanguageContext';
 
@@ -71,6 +71,7 @@ export default function FindRashi() {
   const { language, t } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [apiMissing, setApiMissing] = useState(false);
   const [showManualCoords, setShowManualCoords] = useState(false);
   const [activeField, setActiveField] = useState<ActiveField>(null);
   
@@ -247,6 +248,7 @@ export default function FindRashi() {
   const onSubmit = async (data: FormData) => {
     setIsLoading(true);
     setError(null);
+    setApiMissing(false);
 
     try {
       // Format date as YYYY-MM-DD
@@ -297,7 +299,12 @@ export default function FindRashi() {
         }
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('error.failedComputeRashi'));
+      if (err instanceof ApiNotConfiguredError) {
+        setApiMissing(true);
+        setError(err.name);
+      } else {
+        setError(err instanceof Error ? err.message : t('error.failedComputeRashi'));
+      }
     } finally {
       setIsLoading(false);
     }
@@ -315,7 +322,8 @@ export default function FindRashi() {
     return (
       <Layout showBack>
         <ErrorState 
-          message={error} 
+          title={apiMissing ? t('error.apiNotConfigured') : undefined}
+          message={apiMissing ? t('error.apiNotConfiguredMessage') : error} 
           onRetry={() => setError(null)} 
         />
       </Layout>

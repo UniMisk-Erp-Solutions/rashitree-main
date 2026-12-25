@@ -2,6 +2,8 @@ import { RashiComputeRequest, RashiComputeResponse, TreesByRashiResponse, Rashi,
 import { rashiList, getTreesForRashi, getRashiByKey } from './data';
 import { supabase } from '@/integrations/supabase/client';
 
+export class ApiNotConfiguredError extends Error {}
+
 // Geocode a place name using Nominatim (free, no API key)
 export async function geocodePlace(place: string): Promise<GeocodingResult> {
   const response = await fetch(
@@ -89,6 +91,11 @@ export async function computeRashi(params: ComputeRashiParams): Promise<RashiCom
 
   if (error) {
     console.error('Edge function error:', error);
+    // For non-2xx responses the function's own message is in the response body
+    const body = await (error as { context?: Response }).context?.json?.().catch(() => null);
+    if (body?.error === 'API key not configured') {
+      throw new ApiNotConfiguredError();
+    }
     throw new Error(error.message || 'Failed to compute rashi');
   }
 

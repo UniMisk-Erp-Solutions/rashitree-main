@@ -641,6 +641,8 @@ const translations: Record<Language, Record<string, string>> = {
     'error.tryAgain': 'Try Again',
     'error.failedFetchTrees': 'Failed to fetch trees',
     'error.failedComputeRashi': 'Failed to compute rashi',
+    'error.apiNotConfigured': 'API not configured',
+    'error.apiNotConfiguredMessage': 'Rashi calculation is not available yet. You can still choose your Rashi yourself.',
 
     // Tree Card
     'tree.primary': 'Primary Tree',
@@ -1056,6 +1058,8 @@ const translations: Record<Language, Record<string, string>> = {
     'error.tryAgain': 'पुनः प्रयास करें',
     'error.failedFetchTrees': 'वृक्ष प्राप्त करने में विफल',
     'error.failedComputeRashi': 'राशि गणना करने में विफल',
+    'error.apiNotConfigured': 'API कॉन्फ़िगर नहीं है',
+    'error.apiNotConfiguredMessage': 'राशि गणना अभी उपलब्ध नहीं है। आप अपनी राशि स्वयं चुन सकते हैं।',
 
     // Tree Card
     'tree.primary': 'मुख्य वृक्ष',
@@ -1471,6 +1475,8 @@ const translations: Record<Language, Record<string, string>> = {
     'error.tryAgain': 'ફરી પ્રયાસ કરો',
     'error.failedFetchTrees': 'વૃક્ષો મેળવવામાં નિષ્ફળ',
     'error.failedComputeRashi': 'રાશિ ગણતરી કરવામાં નિષ્ફળ',
+    'error.apiNotConfigured': 'API કન્ફિગર કરેલ નથી',
+    'error.apiNotConfiguredMessage': 'રાશિ ગણતરી હજી ઉપલબ્ધ નથી. તમે તમારી રાશિ જાતે પસંદ કરી શકો છો.',
 
     // Tree Card
     'tree.primary': 'મુખ્ય વૃક્ષ',
